@@ -4,7 +4,6 @@
   {
    "id": "day-1",
    "n": 1,
-   "hotel": "https://maps.app.goo.gl/ocVcYtRyQ9vDQ7Cu8",
    "legs": [
     {
      "file": "00-taipei-city",
@@ -17,7 +16,8 @@
      "loss": 0,
      "avg_kmh": null,
      "max_kmh": null,
-     "moving_avg_kmh": null
+     "moving_avg_kmh": null,
+     "name": "Taipei city (subway)"
     },
     {
      "file": "01-taipei-gongliao",
@@ -34,9 +34,16 @@
      "fit": "taiwan-trip/data/raw/01-taipei-gongliao.fit",
      "moving_s": 16580,
      "avg_hr": 109,
-     "max_hr": 183
+     "max_hr": 183,
+     "name": "Taipei \u2192 Gongliao"
     }
-   ]
+   ],
+   "accommodation": {
+    "link": "https://maps.app.goo.gl/ocVcYtRyQ9vDQ7Cu8",
+    "accommodation_name": "Fullon Hotel, Fulong",
+    "accommodation_lat": 25.0230232,
+    "accommodation_lon": 121.9387218
+   }
   },
   {
    "id": "day-2",
@@ -57,7 +64,8 @@
      "fit": "taiwan-trip/data/raw/02-gongliao-luodong.fit",
      "moving_s": 15674,
      "avg_hr": 103,
-     "max_hr": 134
+     "max_hr": 134,
+     "name": "Gongliao \u2192 Luodong"
     },
     {
      "file": "03-luodong-hualien",
@@ -70,9 +78,16 @@
      "loss": 0,
      "avg_kmh": null,
      "max_kmh": null,
-     "moving_avg_kmh": null
+     "moving_avg_kmh": null,
+     "name": "Luodong \u2192 Hualien (train)"
     }
-   ]
+   ],
+   "accommodation": {
+    "link": "https://maps.app.goo.gl/C4WgoCBdJtVW3kKN7",
+    "accommodation_name": "\u7d93\u5178\u5047\u65e5\u98ef\u5e97-\u82b1\u84ee\u706b\u8eca\u7ad9\u524d \u4f4f\u5bbf\u63a8\u85a6",
+    "accommodation_lat": 23.9931577,
+    "accommodation_lon": 121.6047646
+   }
   },
   {
    "id": "day-3",
@@ -93,9 +108,16 @@
      "fit": "taiwan-trip/data/raw/04-hualien-changbin.fit",
      "moving_s": 21847,
      "avg_hr": 110,
-     "max_hr": 144
+     "max_hr": 144,
+     "name": "Hualien \u2192 Changbin"
     }
-   ]
+   ],
+   "accommodation": {
+    "link": "https://maps.app.goo.gl/N6deeL8xnPnP6DEK8",
+    "accommodation_name": "Feng Grandma Inn",
+    "accommodation_lat": 23.3308304,
+    "accommodation_lon": 121.4563127
+   }
   },
   {
    "id": "day-4",
@@ -116,7 +138,8 @@
      "fit": "taiwan-trip/data/raw/05-changbin-yuli.fit",
      "moving_s": 16397,
      "avg_hr": 79,
-     "max_hr": 124
+     "max_hr": 124,
+     "name": "Changbin \u2192 Yuli"
     },
     {
      "file": "06-yuli-zhiben",
@@ -129,7 +152,8 @@
      "loss": 0,
      "avg_kmh": null,
      "max_kmh": null,
-     "moving_avg_kmh": null
+     "moving_avg_kmh": null,
+     "name": "Yuli \u2192 Zhiben (train)"
     },
     {
      "file": "07-zhiben-station-hotspring",
@@ -146,9 +170,16 @@
      "fit": "taiwan-trip/data/raw/07-zhiben-station-hotspring.fit",
      "moving_s": 1741,
      "avg_hr": 98,
-     "max_hr": 142
+     "max_hr": 142,
+     "name": "Zhiben station \u2192 hot spring"
     }
-   ]
+   ],
+   "accommodation": {
+    "link": "https://maps.app.goo.gl/B6uFZp7uyt4DSoSz7",
+    "accommodation_name": "Toyugi Hot Spring Resort & Spa (Journey to the East)",
+    "accommodation_lat": 22.6964391,
+    "accommodation_lon": 121.0199446
+   }
   },
   {
    "id": "day-5",
@@ -169,7 +200,8 @@
      "fit": "taiwan-trip/data/raw/08-zhiben-dawu.fit",
      "moving_s": 12487,
      "avg_hr": 120,
-     "max_hr": 144
+     "max_hr": 144,
+     "name": "Zhiben \u2192 Dawu"
     },
     {
      "file": "09-dawu-fangliao",
@@ -182,9 +214,16 @@
      "loss": 0,
      "avg_kmh": null,
      "max_kmh": null,
-     "moving_avg_kmh": null
+     "moving_avg_kmh": null,
+     "name": "Dawu \u2192 Fangliao (train)"
     }
-   ]
+   ],
+   "accommodation": {
+    "link": "https://maps.app.goo.gl/zotBB2yVdJkfCniGA",
+    "accommodation_name": "\u678b\u5ba2\u6587\u65c5FangLiao Hotel",
+    "accommodation_lat": 22.3677162,
+    "accommodation_lon": 120.5933708
+   }
   },
   {
    "id": "day-6",
@@ -205,7 +244,8 @@
      "fit": "taiwan-trip/data/raw/10-fangliao-kaohsiung.fit",
      "moving_s": 11793,
      "avg_hr": 118,
-     "max_hr": 138
+     "max_hr": 138,
+     "name": "Fangliao \u2192 Kaohsiung"
     },
     {
      "file": "11-daliao-sinyi",
@@ -218,7 +258,8 @@
      "loss": 0,
      "avg_kmh": null,
      "max_kmh": null,
-     "moving_avg_kmh": null
+     "moving_avg_kmh": null,
+     "name": "Daliao \u2192 Xinyi (subway)"
     }
    ]
   }
