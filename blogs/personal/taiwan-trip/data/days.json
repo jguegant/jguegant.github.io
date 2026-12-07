@@ -1,0 +1,205 @@
+{
+ "start_date": "2026-11-23",
+ "days": [
+  {
+   "id": "day-1",
+   "n": 1,
+   "legs": [
+    {
+     "file": "00-taipei-city",
+     "mode": "subway",
+     "garmin": null,
+     "gpx": null,
+     "tcx": null,
+     "km": 5.6,
+     "gain": 0,
+     "loss": 0,
+     "avg_kmh": null,
+     "max_kmh": null,
+     "moving_avg_kmh": null
+    },
+    {
+     "file": "01-taipei-gongliao",
+     "mode": "bike",
+     "garmin": "https://connect.garmin.com/app/activity/25170365217",
+     "gpx": "taiwan-trip/data/raw/01-taipei-gongliao.gpx",
+     "tcx": "taiwan-trip/data/raw/01-taipei-gongliao.tcx",
+     "km": 60.9,
+     "gain": 1145,
+     "loss": 1138,
+     "avg_kmh": 12.8,
+     "max_kmh": 56.3,
+     "moving_avg_kmh": 12.8
+    }
+   ]
+  },
+  {
+   "id": "day-2",
+   "n": 2,
+   "legs": [
+    {
+     "file": "02-gongliao-luodong",
+     "mode": "bike",
+     "garmin": "https://connect.garmin.com/app/activity/25181290060",
+     "gpx": "taiwan-trip/data/raw/02-gongliao-luodong.gpx",
+     "tcx": "taiwan-trip/data/raw/02-gongliao-luodong.tcx",
+     "km": 70.8,
+     "gain": 604,
+     "loss": 601,
+     "avg_kmh": 16.2,
+     "max_kmh": 40.6,
+     "moving_avg_kmh": 16.4
+    },
+    {
+     "file": "03-luodong-hualien",
+     "mode": "train",
+     "garmin": null,
+     "gpx": null,
+     "tcx": null,
+     "km": 99.8,
+     "gain": 0,
+     "loss": 0,
+     "avg_kmh": null,
+     "max_kmh": null,
+     "moving_avg_kmh": null
+    }
+   ]
+  },
+  {
+   "id": "day-3",
+   "n": 3,
+   "legs": [
+    {
+     "file": "04-hualien-changbin",
+     "mode": "bike",
+     "garmin": null,
+     "gpx": "taiwan-trip/data/raw/04-hualien-changbin.gpx",
+     "tcx": "taiwan-trip/data/raw/04-hualien-changbin.tcx",
+     "km": 91.8,
+     "gain": 1134,
+     "loss": 1092,
+     "avg_kmh": 15.0,
+     "max_kmh": 44.4,
+     "moving_avg_kmh": 15.8
+    }
+   ]
+  },
+  {
+   "id": "day-4",
+   "n": 4,
+   "legs": [
+    {
+     "file": "05-changbin-yuli",
+     "mode": "bike",
+     "garmin": "https://connect.garmin.com/app/activity/25202358656",
+     "gpx": "taiwan-trip/data/raw/05-changbin-yuli.gpx",
+     "tcx": "taiwan-trip/data/raw/05-changbin-yuli.tcx",
+     "km": 34.3,
+     "gain": 671,
+     "loss": 596,
+     "avg_kmh": 7.1,
+     "max_kmh": 43.6,
+     "moving_avg_kmh": 12.2
+    },
+    {
+     "file": "06-yuli-zhiben",
+     "mode": "train",
+     "garmin": null,
+     "gpx": null,
+     "tcx": null,
+     "km": 90.1,
+     "gain": 0,
+     "loss": 0,
+     "avg_kmh": null,
+     "max_kmh": null,
+     "moving_avg_kmh": null
+    },
+    {
+     "file": "07-zhiben-station-hotspring",
+     "mode": "bike",
+     "garmin": "https://connect.garmin.com/app/activity/25203631753",
+     "gpx": "taiwan-trip/data/raw/07-zhiben-station-hotspring.gpx",
+     "tcx": "taiwan-trip/data/raw/07-zhiben-station-hotspring.tcx",
+     "km": 5.5,
+     "gain": 69,
+     "loss": 27,
+     "avg_kmh": 11.4,
+     "max_kmh": 27.0,
+     "moving_avg_kmh": 10.5
+    }
+   ]
+  },
+  {
+   "id": "day-5",
+   "n": 5,
+   "legs": [
+    {
+     "file": "08-zhiben-dawu",
+     "mode": "bike",
+     "garmin": "https://connect.garmin.com/app/activity/25213184629",
+     "gpx": "taiwan-trip/data/raw/08-zhiben-dawu.gpx",
+     "tcx": "taiwan-trip/data/raw/08-zhiben-dawu.tcx",
+     "km": 53.7,
+     "gain": 631,
+     "loss": 664,
+     "avg_kmh": 15.2,
+     "max_kmh": 50.9,
+     "moving_avg_kmh": 16.4
+    },
+    {
+     "file": "09-dawu-fangliao",
+     "mode": "train",
+     "garmin": null,
+     "gpx": null,
+     "tcx": null,
+     "km": 57.7,
+     "gain": 0,
+     "loss": 0,
+     "avg_kmh": null,
+     "max_kmh": null,
+     "moving_avg_kmh": null
+    }
+   ]
+  },
+  {
+   "id": "day-6",
+   "n": 6,
+   "legs": [
+    {
+     "file": "10-fangliao-kaohsiung",
+     "mode": "bike",
+     "garmin": "https://connect.garmin.com/app/activity/25221336012",
+     "gpx": "taiwan-trip/data/raw/10-fangliao-kaohsiung.gpx",
+     "tcx": "taiwan-trip/data/raw/10-fangliao-kaohsiung.tcx",
+     "km": 51.0,
+     "gain": 403,
+     "loss": 389,
+     "avg_kmh": 15.5,
+     "max_kmh": 40.2,
+     "moving_avg_kmh": 15.7
+    },
+    {
+     "file": "11-daliao-sinyi",
+     "mode": "subway",
+     "garmin": null,
+     "gpx": null,
+     "tcx": null,
+     "km": 8.9,
+     "gain": 0,
+     "loss": 0,
+     "avg_kmh": null,
+     "max_kmh": null,
+     "moving_avg_kmh": null
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "bike_km": 368.1,
+  "train_km": 247.6,
+  "subway_km": 14.6,
+  "avg_day_km": 61.3,
+  "gain": 4658,
+  "loss": 4507
+ }
+}

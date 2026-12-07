@@ -1,0 +1,9 @@
+.bike-map { height: 480px; width: 100%; border-radius: 6px; }
+.map-toolbar { margin: 0.5em 0 1em; display: flex; gap: 1em; align-items: center; flex-wrap: wrap; }
+.map-toolbar select { font: inherit; padding: 0.2em 0.5em; }
+.map-legend span { margin-right: 1em; }
+.swatch { display: inline-block; width: 1.6em; height: 0; border-top: 4px solid; vertical-align: middle; margin-right: 0.3em; }
+.swatch.bike { border-color: #d33; }
+.swatch.train { border-color: #36c; border-top-style: dashed; }
+.swatch.subway { border-color: #2a7; border-top-style: dotted; }
+.map-stats { display: flex; gap: 1.5em; flex-wrap: wrap; margin: 0.6em 0 0; font-size: 0.95em; }

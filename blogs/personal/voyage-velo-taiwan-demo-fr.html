@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="https://jguegant.github.io/blogs/personal/theme/stylesheet/style.min.css">
+
+
+    <link id="pygments-light-theme" rel="stylesheet" type="text/css"
+          href="https://jguegant.github.io/blogs/personal/theme/pygments/github.min.css">
+
+
+
+  <link rel="stylesheet" type="text/css" href="https://jguegant.github.io/blogs/personal/theme/font-awesome/css/fontawesome.css">
+  <link rel="stylesheet" type="text/css" href="https://jguegant.github.io/blogs/personal/theme/font-awesome/css/brands.css">
+  <link rel="stylesheet" type="text/css" href="https://jguegant.github.io/blogs/personal/theme/font-awesome/css/solid.css">
+
+
+
+
+  <link href="https://jguegant.github.io/blogs/personal/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Jean Guegant's Blog Atom">
+
+
+<script type="text/javascript">
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-68827527-1', 'auto');
+  ga('send', 'pageview');
+</script>
+
+
+
+
+
+
+ 
+
+<meta name="author" content="Jean Guegant" />
+<meta name="description" content="Article de démo montrant la carte interactive par jour d&#39;un voyage à vélo à Taïwan avec Leaflet." />
+<meta name="keywords" content="vélo, carte, taïwan, démo">
+
+
+  <meta property="og:site_name" content="Jean Guegant's Blog"/>
+  <meta property="og:title" content="Voyage à vélo à Taïwan — démo Leaflet"/>
+  <meta property="og:description" content="Article de démo montrant la carte interactive par jour d&#39;un voyage à vélo à Taïwan avec Leaflet."/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:url" content="https://jguegant.github.io/blogs/personal/voyage-velo-taiwan-demo-fr.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-12-01 10:00:00+01:00"/>
+  <meta property="article:modified_time" content=""/>
+  <meta property="article:author" content="https://jguegant.github.io/blogs/personal/author/jean-guegant.html">
+  <meta property="article:section" content="BikeTrip"/>
+  <meta property="article:tag" content="vélo"/>
+  <meta property="article:tag" content="carte"/>
+  <meta property="article:tag" content="taïwan"/>
+  <meta property="article:tag" content="démo"/>
+  <meta property="og:image" content="https://jguegant.github.io/blogs/personal/images/myself.png">
+
+  <title>Jean Guegant's Blog &ndash; Voyage à vélo à Taïwan — démo Leaflet</title>
+
+
+</head>
+<body class="light-theme">
+
+<aside>
+  <div>
+    <a href="https://jguegant.github.io/blogs/personal/">
+      <img src="https://jguegant.github.io/blogs/personal/images/myself.png" alt="Jean Guegant" title="Jean Guegant">
+    </a>
+
+    <h1>
+      <a href="https://jguegant.github.io/blogs/personal/">Jean Guegant</a>
+    </h1>
+
+    <p>My various personal activities and stories. My passions, my sports, my family, my friends and my fooes.</p>
+
+
+    <nav>
+      <ul class="list">
+
+
+            <li>
+              <a target="_self"
+                 href="https://jguegant.github.io/blogs/personal/pages/about.html#about">
+                About
+              </a>
+            </li>
+            <li>
+              <a target="_self"
+                 href="https://jguegant.github.io/blogs/personal/pages/contact.html#contact">
+                Contact
+              </a>
+            </li>
+
+          <li>
+            <a target="_self" href="https://jguegant.github.io/blogs/tech/" >Technical/Professional Blog</a>
+          </li>
+      </ul>
+    </nav>
+
+  </div>
+
+</aside>
+  <main>
+
+<nav>
+  <a href="https://jguegant.github.io/blogs/personal/">Home</a>
+
+  <a href="https://jguegant.github.io/blogs/personal/archives.html">Archives</a>
+  <a href="https://jguegant.github.io/blogs/personal/categories.html">Categories</a>
+  <a href="https://jguegant.github.io/blogs/personal/tags.html">Tags</a>
+
+  <a href="https://jguegant.github.io/blogs/personal/feeds/all.atom.xml">Atom</a>
+
+</nav>
+
+<article class="single">
+  <header>
+      
+    <h1 id="voyage-velo-taiwan-demo">Voyage à vélo à Taïwan — démo Leaflet</h1>
+    <p>
+      Posted on Tue 01 December 2026 in <a href="https://jguegant.github.io/blogs/personal/category/biketrip.html">BikeTrip</a>
+
+    </p>
+  </header>
+
+
+  <div>
+    <p>🇬🇧 Read this article in <a href="https://jguegant.github.io/blogs/personal/taiwan-bike-trip-demo.html">English</a>.</p>
+<p>Ceci est un <strong>article de démo</strong> avec les vraies traces GPX d'un voyage à vélo de
+6 jours autour de Taïwan (Taipei → Gongliao → Luodong → Hualien → Changbin →
+Yuli → Zhiben → Dawu → Fangliao → Kaohsiung), avec des tronçons en train et en
+métro. Utilisez le menu déroulant pour changer de jour ; chaque jour est décrit
+dans sa propre section sous la carte.</p>
+<div class="map-toolbar">
+  <label for="leaflet-day-select">Jour :</label>
+  <select id="leaflet-day-select"></select>
+  <span class="map-legend">
+    <span><span class="swatch bike"></span>Vélo</span>
+    <span><span class="swatch train"></span>Train</span>
+    <span><span class="swatch subway"></span>Métro</span>
+  </span>
+</div>
+<div id="leaflet-map" class="bike-map" data-base="taiwan-trip/data/"></div>
+<div id="leaflet-day-stats" class="map-stats"></div>
+
+<h2>Récapitulatif du voyage</h2>
+<div id="trip-summary-table" data-lang="fr"></div>
+
+<div id="trip-mode-totals"></div>
+
+<p><link rel="stylesheet" href="https://jguegant.github.io/blogs/personal/third-party/leaflet/leaflet.css"/>
+<link rel="stylesheet" href="https://jguegant.github.io/blogs/personal/taiwan-trip/scripts/map.css"/></p>
+<script src="https://jguegant.github.io/blogs/personal/third-party/leaflet/leaflet.js"></script>
+<script src="https://jguegant.github.io/blogs/personal/taiwan-trip/scripts/stats.js"></script>
+<script src="https://jguegant.github.io/blogs/personal/taiwan-trip/scripts/leaflet-map.js"></script>
+
+<p><a id="day-1"></a></p>
+<h2>Jour 1 (2026-11-23) — Taipei → Gongliao</h2>
+<p>Métro à travers Taipei le matin, puis vélo jusqu'à Gongliao.</p>
+<p>Enregistrements : <a href="taiwan-trip/data/raw/01-taipei-gongliao.gpx">Fichier GPX</a> · <a href="taiwan-trip/data/raw/01-taipei-gongliao.tcx">Fichier TCX</a> · <a href="https://connect.garmin.com/app/activity/25170365217">Garmin</a></p>
+<p><a id="day-2"></a></p>
+<h2>Jour 2 — Gongliao → Luodong → Hualien</h2>
+<p>Longue étape côtière jusqu'à Luodong, puis train jusqu'à Hualien.</p>
+<p>Enregistrements : <a href="taiwan-trip/data/raw/02-gongliao-luodong.gpx">Fichier GPX</a> · <a href="taiwan-trip/data/raw/02-gongliao-luodong.tcx">Fichier TCX</a> · <a href="https://connect.garmin.com/app/activity/25181290060">Garmin</a></p>
+<p><a id="day-3"></a></p>
+<h2>Jour 3 — Hualien → Changbin</h2>
+<p>Étape le long de la côte est.</p>
+<p>Enregistrements : <a href="taiwan-trip/data/raw/04-hualien-changbin.gpx">Fichier GPX</a> · <a href="taiwan-trip/data/raw/04-hualien-changbin.tcx">Fichier TCX</a></p>
+<p><a id="day-4"></a></p>
+<h2>Jour 4 — Changbin → Yuli → Zhiben</h2>
+<p>Dans les terres à travers la vallée du rift, train jusqu'à Zhiben, courte étape jusqu'aux sources chaudes.</p>
+<p>Enregistrements : <a href="taiwan-trip/data/raw/05-changbin-yuli.gpx">Fichier GPX 1</a> · <a href="taiwan-trip/data/raw/05-changbin-yuli.tcx">Fichier TCX 1</a> · <a href="taiwan-trip/data/raw/07-zhiben-station-hotspring.gpx">Fichier GPX 2</a> · <a href="taiwan-trip/data/raw/07-zhiben-station-hotspring.tcx">Fichier TCX 2</a> · <a href="https://connect.garmin.com/app/activity/25202358656">Garmin 1</a> · <a href="https://connect.garmin.com/app/activity/25203631753">Garmin 2</a></p>
+<p><a id="day-5"></a></p>
+<h2>Jour 5 — Zhiben → Dawu → Fangliao</h2>
+<p>Deuxième moitié sud jusqu'à Dawu, puis train jusqu'à Fangliao.</p>
+<p>Enregistrements : <a href="taiwan-trip/data/raw/08-zhiben-dawu.gpx">Fichier GPX</a> · <a href="taiwan-trip/data/raw/08-zhiben-dawu.tcx">Fichier TCX</a> · <a href="https://connect.garmin.com/app/activity/25213184629">Garmin</a></p>
+<p><a id="day-6"></a></p>
+<h2>Jour 6 — Fangliao → Kaohsiung</h2>
+<p>Dernière étape jusqu'à Kaohsiung, métro jusqu'à l'hôtel.</p>
+<p>Enregistrements : <a href="taiwan-trip/data/raw/10-fangliao-kaohsiung.gpx">Fichier GPX</a> · <a href="taiwan-trip/data/raw/10-fangliao-kaohsiung.tcx">Fichier TCX</a> · <a href="https://connect.garmin.com/app/activity/25221336012">Garmin</a></p>
+  </div>
+  <div class="tag-cloud">
+    <p>
+      <a href="https://jguegant.github.io/blogs/personal/tag/velo.html">vélo</a>
+      <a href="https://jguegant.github.io/blogs/personal/tag/carte.html">carte</a>
+      <a href="https://jguegant.github.io/blogs/personal/tag/taiwan.html">taïwan</a>
+      <a href="https://jguegant.github.io/blogs/personal/tag/demo.html">démo</a>
+    </p>
+  </div>
+
+
+
+
+
+
+
+<!-- Disqus -->
+<div id="disqus_thread"></div>
+<script type="text/javascript">
+    var disqus_shortname = 'jeanguegantswebsite';
+    (function() {
+        var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+        dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+        (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+    })();
+</script>
+<noscript>
+    Please enable JavaScript to view comments.
+</noscript>
+<!-- End Disqus -->
+</article>
+
+<footer>
+<p>
+  &copy; 2015  - This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/deed.en_US" target="_blank">Creative Commons Attribution-ShareAlike</a>
+</p>
+<p>
+Built with <a href="http://getpelican.com" target="_blank">Pelican</a> using <a href="http://bit.ly/flex-pelican" target="_blank">Flex</a> theme
+</p><p>
+  <a rel="license"
+     href="http://creativecommons.org/licenses/by-sa/4.0/"
+     target="_blank">
+    <img alt="Creative Commons License"
+         title="Creative Commons License"
+         style="border-width:0"
+           src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png"
+         width="80"
+         height="15"/>
+  </a>
+</p></footer>  </main>
+
+<script type="application/ld+json">
+{
+  "@context" : "http://schema.org",
+  "@type" : "Blog",
+  "name": " Jean Guegant's Blog ",
+  "url" : "https://jguegant.github.io/blogs/personal",
+  "image": "https://jguegant.github.io/blogs/personal/images/myself.png",
+  "description": ""
+}
+</script>
+</body>
+</html>
