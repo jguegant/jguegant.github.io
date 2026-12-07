@@ -72,7 +72,7 @@
     {
      "file": "04-hualien-changbin",
      "mode": "bike",
-     "garmin": null,
+     "garmin": "https://connect.garmin.com/app/activity/25193031300",
      "gpx": "taiwan-trip/data/raw/04-hualien-changbin.gpx",
      "tcx": "taiwan-trip/data/raw/04-hualien-changbin.tcx",
      "km": 91.8,
