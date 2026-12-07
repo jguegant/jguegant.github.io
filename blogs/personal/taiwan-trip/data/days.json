@@ -4,6 +4,7 @@
   {
    "id": "day-1",
    "n": 1,
+   "hotel": "https://maps.app.goo.gl/ocVcYtRyQ9vDQ7Cu8",
    "legs": [
     {
      "file": "00-taipei-city",

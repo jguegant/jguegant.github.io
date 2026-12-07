@@ -118,17 +118,18 @@
         if (l.garmin) parts.push('<a href="' + l.garmin + '">Garmin</a>');
         return parts.join(' ');
       }).join(' ');
+      var hotel = d.hotel ? '<a href="' + d.hotel + '">' + (fr ? 'Hôtel' : 'Hotel') + '</a>' : '';
       return '<tr><td>' + d.label + '</td><td>' + km.toFixed(1) + '</td><td>+' + Math.round(gain) +
         ' m</td><td>−' + Math.round(loss) + ' m</td><td>' + (avg ? avg.toFixed(1) + ' km/h' : '—') +
         '</td><td>' + (mov ? mov.toFixed(1) + ' km/h' : '—') + '</td><td>' +
-        (mx ? mx.toFixed(1) + ' km/h' : '—') + '</td><td>' + links + '</td></tr>';
+        (mx ? mx.toFixed(1) + ' km/h' : '—') + '</td><td>' + links + '</td><td>' + hotel + '</td></tr>';
     });
     var t = doc.totals || {};
     rows.push('<tr><td><b>' + L.total + '</b></td><td><b>' + (t.bike_km || 0) + ' km</b></td><td><b>+' +
-      (t.gain || 0) + ' m</b></td><td><b>−' + (t.loss || 0) + ' m</b></td><td colspan="4"></td></tr>');
+      (t.gain || 0) + ' m</b></td><td><b>−' + (t.loss || 0) + ' m</b></td><td colspan="5"></td></tr>');
     container.innerHTML = '<table><thead><tr><th>' + L.day + '</th><th>' + L.bikeKm + '</th><th>' +
       L.gain + '</th><th>' + L.loss + '</th><th>' + L.avg + '</th><th>' + L.mov + '</th><th>' + L.max +
-      '</th><th>' + L.links + '</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>';
+      '</th><th>' + L.links + '</th><th>' + (fr ? 'Hôtel' : 'Hotel') + '</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>';
   }
 
   function init(containerId, selectId) {
@@ -237,7 +238,7 @@
         var fr = (document.getElementById('trip-summary-table') || {}).dataset?.lang === 'fr';
         mt.textContent = fr
           ? 'Les tronçons en train ajoutent ' + doc.totals.train_km + ' km, le métro ' + doc.totals.subway_km + ' km (non comptés ci-dessus).'
-          : 'Train legs add ' + doc.totals.train_km + ' km, subway ' + doc.totals.subway_km + ' km (not counted above).';
+          : 'Train sections add ' + doc.totals.train_km + ' km, subway ' + doc.totals.subway_km + ' km (not counted above).';
       }
 
       var sel = document.getElementById(selectId);
