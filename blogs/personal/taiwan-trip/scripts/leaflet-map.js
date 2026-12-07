@@ -4,7 +4,13 @@
 (function () {
   var LABELS = {
     distance: 'Distance', elevationGain: 'Elev. gain', elevationLoss: 'Elev. loss',
-    movingTime: 'Moving time', avgSpeed: 'Avg speed', movingAvgSpeed: 'Moving avg', maxSpeed: 'Max speed'
+    movingTime: 'Moving time', avgSpeed: 'Avg speed', movingAvgSpeed: 'Moving avg', maxSpeed: 'Max speed',
+    avgHr: 'Avg HR', maxHr: 'Max HR', calories: 'Calories'
+  };
+  var LABELS_FR = {
+    distance: 'Distance', elevationGain: 'Dénivelé +', elevationLoss: 'Dénivelé −',
+    movingTime: 'Temps mouv.', avgSpeed: 'Vit. moy.', movingAvgSpeed: 'Vit. mouv.', maxSpeed: 'Vit. max',
+    avgHr: 'FC moy.', maxHr: 'FC max', calories: 'Calories'
   };
   var MODE_STYLE = {
     bike:   { color: '#d33', weight: 4, opacity: 0.9 },
@@ -19,6 +25,62 @@
     fr: { day: 'Jour', bikeKm: 'Km vélo', gain: 'Dénivelé +', loss: 'Dénivelé −',
           avg: 'Vitesse moy.', mov: 'Vit. mouv.', max: 'Vitesse max', links: 'Liens', total: 'Total' }
   };
+
+  // Elevation profile: inline SVG of altitude vs distance. `segments` is a list of
+  // {color, label, features}; segments are chained on a cumulative distance axis.
+  var DAY_COLORS = ['#d33', '#36c', '#2a7', '#e80', '#a3c', '#0aa'];
+  function renderElevation(container, segments) {
+    if (!container) return;
+    var W = 760, H = 140, PL = 44, PR = 8, PT = 8, PB = 20;
+    var all = [];
+    segments.forEach(function (seg, si) {
+      var d = si === 0 ? 0 : all[all.length - 1].d; // chain: continue from previous segment
+      seg.features.forEach(function (f) {
+        var c = f.geometry.coordinates;
+        for (var i = 0; i < c.length; i++) {
+          if (i > 0) {
+            var a = c[i - 1], b = c[i];
+            var dlat = (b[1] - a[1]) * Math.PI / 180, dlon = (b[0] - a[0]) * Math.PI / 180;
+            var h = Math.sin(dlat / 2) ** 2 + Math.cos(a[1] * Math.PI / 180) * Math.cos(b[1] * Math.PI / 180) * Math.sin(dlon / 2) ** 2;
+            d += 2 * 6371 * Math.asin(Math.sqrt(h));
+          }
+          if (c[i].length > 2) all.push({ d: d, e: c[i][2], color: seg.color, label: seg.label });
+        }
+      });
+    });
+    if (all.length < 2) { container.innerHTML = ''; return; }
+    var maxD = all[all.length - 1].d, minE = Infinity, maxE = -Infinity;
+    all.forEach(function (p) { minE = Math.min(minE, p.e); maxE = Math.max(maxE, p.e); });
+    // round y-scale to nice steps
+    var span = maxE - minE || 1, step = Math.pow(10, Math.floor(Math.log10(span / 2)));
+    minE = Math.floor(minE / step) * step; maxE = Math.ceil(maxE / step) * step;
+    function X(d) { return PL + d / maxD * (W - PL - PR); }
+    function Y(e) { return PT + (1 - (e - minE) / (maxE - minE)) * (H - PT - PB); }
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '">';
+    // gridlines + y labels (elevation, m)
+    for (var e = minE; e <= maxE; e += step) {
+      svg += '<line x1="' + PL + '" y1="' + Y(e) + '" x2="' + (W - PR) + '" y2="' + Y(e) + '" stroke="#ddd" stroke-width="1"/>' +
+             '<text x="' + (PL - 4) + '" y="' + (Y(e) + 3) + '" text-anchor="end" font-size="9" fill="#888">' + Math.round(e) + '</text>';
+    }
+    // x labels (km)
+    var xstep = maxD / 4;
+    for (var x = 0; x <= maxD + 0.001; x += xstep) {
+      svg += '<text x="' + X(x) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9" fill="#888">' + x.toFixed(0) + ' km</text>';
+    }
+    // one polyline per segment (per day when chained)
+    segments.forEach(function (seg) {
+      var pts = all.filter(function (p) { return p.color === seg.color; })
+        .map(function (p) { return X(p.d).toFixed(1) + ',' + Y(p.e).toFixed(1); }).join(' ');
+      if (pts) svg += '<polyline fill="none" stroke="' + seg.color + '" stroke-width="2" points="' + pts + '"/>';
+    });
+    svg += '</svg>';
+    var legend = segments.length > 1
+      ? '<span class="elev-legend">' + segments.map(function (s, i) {
+          return '<span style="color:' + s.color + '">■</span> ' + s.label;
+        }).join(' · ') + '</span>' : '';
+    container.innerHTML = svg + '<div class="elev-caption">' + legend +
+      (legend ? ' · ' : '') + Math.round(minE) + '–' + Math.round(maxE) + ' m</div>';
+  }
 
   // "Day N (YYYY-MM-DD)" with the date extrapolated from the global start_date
   function dayLabel(doc, d, lang) {
@@ -72,6 +134,8 @@
   function init(containerId, selectId) {
     var base = document.getElementById(containerId).dataset.base;
     var statsEl = document.getElementById(selectId.replace('select', 'stats'));
+    var elevEl = document.getElementById('elevation-profile');
+    var lang = ((document.getElementById('trip-summary-table') || {}).dataset || {}).lang === 'fr' ? LABELS_FR : LABELS;
     var map = L.map(containerId).setView([23.7, 121.0], 7);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
@@ -91,10 +155,12 @@
       var garminLinks = [];
       var bikeFeatures = [];
       var legs = [];
-      days.forEach(function (d) { legs = legs.concat(d.legs); });
-      Promise.all(legs.map(function (leg) {
+      days.forEach(function (d) { legs = legs.concat(d.legs.map(function (l) { return { leg: l, day: d }; })); });
+      Promise.all(legs.map(function (x) {
+        var leg = x.leg;
         return load(base + 'geojson/' + leg.file + '.geojson').then(function (g) {
           var f = g.features[0];
+          f._day = x.day;
           if (leg.mode === 'bike') bikeFeatures.push(f);
           if (leg.garmin && garminLinks.indexOf(leg.garmin) < 0) garminLinks.push(leg.garmin);
           var l = L.geoJSON(g, { style: MODE_STYLE[leg.mode] || MODE_STYLE.bike });
@@ -104,6 +170,14 @@
         });
       })).then(function () {
         if (bounds.isValid()) map.fitBounds(bounds, { padding: [30, 30] });
+        if (dayId === 'all') {
+          renderElevation(elevEl, days.map(function (d, i) {
+            return { color: DAY_COLORS[i % DAY_COLORS.length], label: d.label,
+                     features: bikeFeatures.filter(function (f) { return f._day === d; }) };
+          }).filter(function (s) { return s.features.length; }));
+        } else {
+          renderElevation(elevEl, [{ color: '#d33', label: '', features: bikeFeatures }]);
+        }
         if (dayId === 'all') {
           // trip-wide stats from the manifest totals
           if (statsEl) {
@@ -126,13 +200,17 @@
               var avg = tcx.reduce(function (s, t) { return s + (t.avg_kmh || 0); }, 0) / tcx.length;
               var mx = Math.max.apply(null, tcx.map(function (t) { return t.max_kmh || 0; }));
               var hr = tcx.filter(function (t) { return t.avg_hr; });
+              var hrMax = tcx.filter(function (t) { return t.max_hr; });
+              var cal = tcx.filter(function (t) { return t.calories; });
               var mov = tcx.filter(function (t) { return t.moving_avg_kmh; });
               statsEl.innerHTML =
-                '<span><b>' + LABELS.distance + ':</b> ' + km.toFixed(1) + ' km</span>' +
-                '<span><b>' + LABELS.avgSpeed + ':</b> ' + avg.toFixed(1) + ' km/h</span>' +
-                '<span><b>' + LABELS.movingAvgSpeed + ':</b> ' + (mov.length ? (mov.reduce(function (s, t) { return s + t.moving_avg_kmh; }, 0) / mov.length).toFixed(1) : '—') + ' km/h</span>' +
-                '<span><b>' + LABELS.maxSpeed + ':</b> ' + mx.toFixed(1) + ' km/h</span>' +
-                (hr.length ? '<span><b>Avg HR:</b> ' + Math.round(hr.reduce(function (s, t) { return s + t.avg_hr; }, 0) / hr.length) + ' bpm</span>' : '');
+                '<span><b>' + lang.distance + ':</b> ' + km.toFixed(1) + ' km</span>' +
+                '<span><b>' + lang.avgSpeed + ':</b> ' + avg.toFixed(1) + ' km/h</span>' +
+                '<span><b>' + lang.movingAvgSpeed + ':</b> ' + (mov.length ? (mov.reduce(function (s, t) { return s + t.moving_avg_kmh; }, 0) / mov.length).toFixed(1) : '—') + ' km/h</span>' +
+                '<span><b>' + lang.maxSpeed + ':</b> ' + mx.toFixed(1) + ' km/h</span>' +
+                (hr.length ? '<span><b>' + lang.avgHr + ':</b> ' + Math.round(hr.reduce(function (s, t) { return s + t.avg_hr; }, 0) / hr.length) + ' bpm</span>' : '') +
+                (hrMax.length ? '<span><b>' + lang.maxHr + ':</b> ' + Math.max.apply(null, hrMax.map(function (t) { return t.max_hr; })) + ' bpm</span>' : '') +
+                (cal.length ? '<span><b>' + lang.calories + ':</b> ' + cal.reduce(function (s, t) { return s + t.calories; }, 0) + ' kcal</span>' : '');
             } else {
               // merge bike legs of the day into one pseudo-feature for stats
               var coords = [], times = [];
@@ -140,15 +218,10 @@
                 coords = coords.concat(f.geometry.coordinates);
                 times = times.concat(f.properties.times || []);
               });
-              BikeTrip.render(statsEl, { geometry: { coordinates: coords }, properties: { times: times } }, LABELS);
+              BikeTrip.render(statsEl, { geometry: { coordinates: coords }, properties: { times: times } }, lang);
             }
           } else {
             statsEl.innerHTML = '<span>No bike leg this day.</span>';
-          }
-          if (garminLinks.length) {
-            statsEl.innerHTML += '<span><b>Garmin:</b> ' + garminLinks.map(function (u, i) {
-              return '<a href="' + u + '">activity ' + (i + 1) + '</a>';
-            }).join(', ') + '</span>';
           }
         }
       });

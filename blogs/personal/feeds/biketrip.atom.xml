@@ -15,6 +15,7 @@ days; each day is described in its own section below the map.&lt;/p&gt;
 &lt;/div&gt;
 &lt;div id="leaflet-map" class="bike-map" data-base="taiwan-trip/data/"&gt;&lt;/div&gt;
 &lt;div id="leaflet-day-stats" class="map-stats"&gt;&lt;/div&gt;
+&lt;div id="elevation-profile"&gt;&lt;/div&gt;
 
 &lt;h2&gt;Trip summary&lt;/h2&gt;
 &lt;div id="trip-summary-table" data-lang="en"&gt;&lt;/div&gt;
@@ -67,6 +68,7 @@ dans sa propre section sous la carte.&lt;/p&gt;
 &lt;/div&gt;
 &lt;div id="leaflet-map" class="bike-map" data-base="taiwan-trip/data/"&gt;&lt;/div&gt;
 &lt;div id="leaflet-day-stats" class="map-stats"&gt;&lt;/div&gt;
+&lt;div id="elevation-profile"&gt;&lt;/div&gt;
 
 &lt;h2&gt;Récapitulatif du voyage&lt;/h2&gt;
 &lt;div id="trip-summary-table" data-lang="fr"&gt;&lt;/div&gt;
