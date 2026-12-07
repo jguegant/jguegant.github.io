@@ -9,7 +9,7 @@
      "file": "00-taipei-city",
      "mode": "subway",
      "garmin": null,
-     "gpx": null,
+     "gpx": "taiwan-trip/data/raw/00-taipei-city.gpx",
      "tcx": null,
      "km": 5.6,
      "gain": 0,
@@ -29,7 +29,11 @@
      "loss": 1138,
      "avg_kmh": 12.8,
      "max_kmh": 56.3,
-     "moving_avg_kmh": 12.8
+     "moving_avg_kmh": 12.8,
+     "fit": "taiwan-trip/data/raw/01-taipei-gongliao.fit",
+     "moving_s": 16580,
+     "avg_hr": 109,
+     "max_hr": 183
     }
    ]
   },
@@ -48,13 +52,17 @@
      "loss": 601,
      "avg_kmh": 16.2,
      "max_kmh": 40.6,
-     "moving_avg_kmh": 16.4
+     "moving_avg_kmh": 16.2,
+     "fit": "taiwan-trip/data/raw/02-gongliao-luodong.fit",
+     "moving_s": 15674,
+     "avg_hr": 103,
+     "max_hr": 134
     },
     {
      "file": "03-luodong-hualien",
      "mode": "train",
      "garmin": null,
-     "gpx": null,
+     "gpx": "taiwan-trip/data/raw/03-luodong-hualien.gpx",
      "tcx": null,
      "km": 99.8,
      "gain": 0,
@@ -80,7 +88,11 @@
      "loss": 1092,
      "avg_kmh": 15.0,
      "max_kmh": 44.4,
-     "moving_avg_kmh": 15.8
+     "moving_avg_kmh": 15.0,
+     "fit": "taiwan-trip/data/raw/04-hualien-changbin.fit",
+     "moving_s": 21847,
+     "avg_hr": 110,
+     "max_hr": 144
     }
    ]
   },
@@ -99,13 +111,17 @@
      "loss": 596,
      "avg_kmh": 7.1,
      "max_kmh": 43.6,
-     "moving_avg_kmh": 12.2
+     "moving_avg_kmh": 7.1,
+     "fit": "taiwan-trip/data/raw/05-changbin-yuli.fit",
+     "moving_s": 16397,
+     "avg_hr": 79,
+     "max_hr": 124
     },
     {
      "file": "06-yuli-zhiben",
      "mode": "train",
      "garmin": null,
-     "gpx": null,
+     "gpx": "taiwan-trip/data/raw/06-yuli-zhiben.gpx",
      "tcx": null,
      "km": 90.1,
      "gain": 0,
@@ -125,7 +141,11 @@
      "loss": 27,
      "avg_kmh": 11.4,
      "max_kmh": 27.0,
-     "moving_avg_kmh": 10.5
+     "moving_avg_kmh": 11.4,
+     "fit": "taiwan-trip/data/raw/07-zhiben-station-hotspring.fit",
+     "moving_s": 1741,
+     "avg_hr": 98,
+     "max_hr": 142
     }
    ]
   },
@@ -144,13 +164,17 @@
      "loss": 664,
      "avg_kmh": 15.2,
      "max_kmh": 50.9,
-     "moving_avg_kmh": 16.4
+     "moving_avg_kmh": 15.2,
+     "fit": "taiwan-trip/data/raw/08-zhiben-dawu.fit",
+     "moving_s": 12487,
+     "avg_hr": 120,
+     "max_hr": 144
     },
     {
      "file": "09-dawu-fangliao",
      "mode": "train",
      "garmin": null,
-     "gpx": null,
+     "gpx": "taiwan-trip/data/raw/09-dawu-fangliao.gpx",
      "tcx": null,
      "km": 57.7,
      "gain": 0,
@@ -176,13 +200,17 @@
      "loss": 389,
      "avg_kmh": 15.5,
      "max_kmh": 40.2,
-     "moving_avg_kmh": 15.7
+     "moving_avg_kmh": 15.5,
+     "fit": "taiwan-trip/data/raw/10-fangliao-kaohsiung.fit",
+     "moving_s": 11793,
+     "avg_hr": 118,
+     "max_hr": 138
     },
     {
      "file": "11-daliao-sinyi",
      "mode": "subway",
      "garmin": null,
-     "gpx": null,
+     "gpx": "taiwan-trip/data/raw/11-daliao-sinyi.gpx",
      "tcx": null,
      "km": 8.9,
      "gain": 0,

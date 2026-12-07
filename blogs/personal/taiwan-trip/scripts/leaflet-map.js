@@ -52,6 +52,7 @@
         var parts = [];
         if (l.gpx) parts.push('<a href="' + l.gpx + '">GPX</a>');
         if (l.tcx) parts.push('<a href="' + l.tcx + '">TCX</a>');
+        if (l.fit) parts.push('<a href="' + l.fit + '">FIT</a>');
         if (l.garmin) parts.push('<a href="' + l.garmin + '">Garmin</a>');
         return parts.join(' ');
       }).join(' ');
